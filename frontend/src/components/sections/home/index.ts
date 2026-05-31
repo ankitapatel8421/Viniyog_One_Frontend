@@ -1,0 +1,9 @@
+export { HeroSection } from "@/components/sections/home/hero-section";
+export { WhyViniyogSection } from "@/components/sections/home/why-viniyog-section";
+export { HowViniyogWorksSection } from "@/components/sections/home/how-viniyog-works-section";
+export { LearningSection } from "@/components/sections/home/learning-section";
+export { HelpfulToolsSection } from "@/components/sections/home/helpful-tools-section";
+export { PartnersMarqueeSection } from "@/components/sections/home/partners-marquee-section";
+export { FoundersMessageSection } from "@/components/sections/home/founders-message-section";
+export { WhyViniyogExistsSection } from "@/components/sections/home/why-viniyog-exists-section";
+export { FinalCtaSection } from "@/components/sections/home/final-cta-section";
