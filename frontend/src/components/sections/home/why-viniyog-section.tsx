@@ -40,7 +40,7 @@ export function WhyViniyogSection() {
 
         {/* Header — full-width, very large heading */}
         <header className="text-center">
-          <h2 className="text-4xl font-extrabold leading-[1.05] tracking-tight text-[#111827] sm:text-5xl lg:text-[4rem] xl:text-[4.5rem]">
+          <h2 className="text-3xl font-extrabold leading-[1.05] tracking-tight text-[#111827] sm:text-4xl md:text-5xl lg:text-[4rem] xl:text-[4.5rem]">
             {whyViniyogContent.heading}
           </h2>
           <p className="mt-4 text-base text-[#6B7280] sm:text-lg">
@@ -56,7 +56,7 @@ export function WhyViniyogSection() {
           {whyViniyogContent.cards.map((card) => (
             <article
               key={card.title}
-              className="flex min-h-[200px] flex-col rounded-3xl bg-[#F3F4F6] px-8 py-8 sm:px-10 sm:py-10"
+              className="flex min-h-[180px] flex-col rounded-2xl bg-[#F3F4F6] p-6 sm:min-h-[200px] sm:rounded-3xl sm:p-8 lg:p-10"
             >
               {/* Icon */}
               <FeatureIcon icon={card.icon} accent={card.accent} />
