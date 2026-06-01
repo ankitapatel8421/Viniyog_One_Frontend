@@ -35,7 +35,7 @@ export function HeroSection() {
 
           {/* Headline */}
           <h1 className="text-4xl font-extrabold leading-[1.1] tracking-tight text-[#1A1A1A] sm:text-5xl lg:text-[3.2rem]">
-            {heroContent.headline}
+            Invest Smarter,<br />Grow Faster
           </h1>
 
           {/* Subheadline */}
