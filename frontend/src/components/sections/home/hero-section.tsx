@@ -1,8 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { CircleCheck, Play, Rocket } from "lucide-react";
 
-import { heroAssets, heroContent } from "@/config/site";
+import { heroContent } from "@/config/site";
 import { sectionStyles } from "@/lib/section-styles";
 import { cn } from "@/lib/utils";
 
@@ -24,12 +23,12 @@ export function HeroSection() {
 
       <div
         className={cn(
-          "relative grid items-center gap-10 lg:grid-cols-2 lg:gap-16",
+          "relative flex min-h-[400px] items-center",
           sectionStyles.container
         )}
       >
-        {/* ── Left: content block ── */}
-        <div className="flex flex-col items-start text-left">
+        {/* ── Centre content block ── */}
+        <div className="flex w-full flex-col items-center text-center">
           {/* Badge */}
           <div className="inline-flex items-center gap-2 rounded-full border border-purple-200 bg-purple-50 px-4 py-1.5 text-sm font-medium text-purple-700">
             <Rocket className="size-4 shrink-0 text-purple-500" aria-hidden />
@@ -37,17 +36,17 @@ export function HeroSection() {
           </div>
 
           {/* Headline */}
-          <h1 className="mt-5 text-4xl font-extrabold leading-[1.1] tracking-tight text-[#1A1A1A] sm:text-5xl lg:text-[3.2rem]">
+          <h1 className="mt-5 max-w-2xl text-4xl font-extrabold leading-[1.1] tracking-tight text-[#1A1A1A] sm:text-5xl lg:text-[3.2rem]">
             {heroContent.headline}
           </h1>
 
           {/* Subheadline */}
-          <p className="mt-4 max-w-lg text-base leading-relaxed text-[#6B7280] sm:text-lg">
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#6B7280] sm:text-lg">
             {heroContent.subheadline}
           </p>
 
           {/* CTAs */}
-          <div className="mt-7 flex flex-wrap gap-3">
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <Link
               href={heroContent.primaryCta.href}
               className="inline-flex h-11 items-center gap-2 rounded-xl px-6 text-sm font-semibold text-white transition-opacity hover:opacity-90 sm:text-base"
@@ -72,7 +71,7 @@ export function HeroSection() {
           </div>
 
           {/* Trust items */}
-          <ul className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
+          <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             {heroContent.trustItems.map((item) => (
               <li
                 key={item}
@@ -87,18 +86,6 @@ export function HeroSection() {
               </li>
             ))}
           </ul>
-        </div>
-
-        {/* ── Right: phone mockup ── */}
-        <div className="hidden items-center justify-end lg:flex">
-          <Image
-            src={heroAssets.phone}
-            alt="Viniyog ONE app on mobile"
-            width={260}
-            height={520}
-            className="h-auto w-[240px] drop-shadow-2xl xl:w-[260px]"
-            priority
-          />
         </div>
       </div>
     </section>
