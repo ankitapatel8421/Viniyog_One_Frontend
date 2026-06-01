@@ -27,8 +27,8 @@ export function HeroSection() {
         {/* ── 65% — all content centered ── */}
         <div className="flex w-[65%] shrink-0 flex-col items-center justify-center gap-4 pr-8 text-center">
 
-          {/* Badge — light purple */}
-          <div className="inline-flex items-center gap-2 rounded-full bg-[#EDE9FE] px-4 py-1.5 text-sm font-semibold text-[#7C3AED]">
+          {/* Badge — light purple bg, black text */}
+          <div className="inline-flex items-center gap-2 rounded-full bg-[#EDE9FE] px-4 py-1.5 text-sm font-semibold text-black">
             <Rocket className="size-4 shrink-0 text-[#7C3AED]" aria-hidden />
             {heroContent.badge}
           </div>
@@ -59,14 +59,13 @@ export function HeroSection() {
 
             <Link
               href={heroContent.secondaryCta.href}
-              className="inline-flex h-11 items-center gap-2 rounded-xl px-6 text-sm font-semibold text-white transition-opacity hover:opacity-90"
-              style={{
-                backgroundColor: BRAND_PINK,
-                boxShadow: "0 6px 22px rgba(209,46,109,0.30)",
-              }}
+              className="group inline-flex h-11 items-center gap-2 rounded-xl border-2 border-[#D12E6D] px-6 text-sm font-semibold text-[#D12E6D] transition-all hover:text-white"
+              style={{ "--hover-bg": BRAND_PINK } as React.CSSProperties}
+              onMouseEnter={e => (e.currentTarget.style.backgroundColor = BRAND_PINK)}
+              onMouseLeave={e => (e.currentTarget.style.backgroundColor = "transparent")}
             >
-              <span className="flex size-5 items-center justify-center rounded-full border border-white">
-                <Play className="size-2.5 fill-white text-white" aria-hidden />
+              <span className="flex size-5 items-center justify-center rounded-full border border-[#D12E6D] transition-colors group-hover:border-white">
+                <Play className="size-2.5 fill-[#D12E6D] text-[#D12E6D] transition-colors group-hover:fill-white group-hover:text-white" aria-hidden />
               </span>
               {heroContent.secondaryCta.label}
             </Link>
