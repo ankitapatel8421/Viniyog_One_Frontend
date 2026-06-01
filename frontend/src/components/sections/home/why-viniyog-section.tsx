@@ -8,35 +8,29 @@ const BRAND_PINK = "#D12E6D";
 
 type FeatureCard = (typeof whyViniyogContent.cards)[number];
 
-function FeatureIcon({
-  icon,
-  accent,
-}: {
-  icon: FeatureCard["icon"];
-  accent: string;
-}) {
+function FeatureIcon({ icon, accent }: { icon: FeatureCard["icon"]; accent: string }) {
   return (
     <div
-      className="flex size-12 items-center justify-center rounded-2xl"
+      className="flex size-[72px] items-center justify-center rounded-[20px]"
       style={{
         backgroundColor: accent,
-        boxShadow: `0 12px 28px -6px ${accent}55`,
+        boxShadow: `0 8px 24px -4px ${accent}55`,
       }}
     >
       {icon === "dollar" && (
-        <DollarSign className="size-6 text-white" strokeWidth={2.5} />
+        <DollarSign className="size-9 text-white" strokeWidth={2.5} />
       )}
       {icon === "ai" && (
-        <span className="flex items-center gap-0.5 text-base font-bold text-white">
+        <span className="flex items-center gap-0.5 text-xl font-extrabold text-white">
           Ai
-          <Sparkles className="size-3.5" strokeWidth={2.5} />
+          <Sparkles className="size-4" strokeWidth={2.5} />
         </span>
       )}
       {icon === "smile" && (
-        <Smile className="size-6 text-white" strokeWidth={2.5} />
+        <Smile className="size-9 text-white" strokeWidth={2.5} />
       )}
       {icon === "book" && (
-        <BookOpen className="size-6 text-white" strokeWidth={2.5} />
+        <BookOpen className="size-9 text-white" strokeWidth={2.5} />
       )}
     </div>
   );
@@ -46,17 +40,13 @@ export function WhyViniyogSection() {
   return (
     <section id="why-viniyog" className={cn("bg-transparent", sectionStyles.padding)}>
       <div className={sectionStyles.container}>
+
         {/* Header */}
-        <header className="mx-auto max-w-3xl text-center">
-          <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#111827] sm:text-4xl lg:text-[2.5rem] lg:leading-[1.2]">
+        <header className="mx-auto max-w-4xl text-center">
+          <h2 className="text-4xl font-extrabold leading-tight tracking-tight text-[#111827] sm:text-5xl lg:text-6xl">
             {whyViniyogContent.heading}
           </h2>
-          <p
-            className={cn(
-              sectionStyles.headerSubtitle,
-              "text-base text-[#6B7280] sm:text-lg"
-            )}
-          >
+          <p className="mt-4 text-base text-[#6B7280] sm:text-lg">
             {whyViniyogContent.subheadingPrefix}
             <span className="font-semibold" style={{ color: BRAND_PINK }}>
               {whyViniyogContent.subheadingHighlight}
@@ -64,21 +54,16 @@ export function WhyViniyogSection() {
           </p>
         </header>
 
-        {/* 2×2 Cards */}
-        <div
-          className={cn(
-            sectionStyles.contentTop,
-            "grid gap-5 sm:grid-cols-2 sm:gap-6 lg:gap-8"
-          )}
-        >
+        {/* 2×2 Card grid */}
+        <div className={cn(sectionStyles.contentTop, "grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6")}>
           {whyViniyogContent.cards.map((card) => (
             <article
               key={card.title}
-              className="flex min-h-[220px] flex-col rounded-3xl bg-[#F3F4F6] p-6 sm:p-8"
+              className="flex flex-col rounded-3xl bg-[#F3F4F6] p-8 sm:p-10"
             >
               <FeatureIcon icon={card.icon} accent={card.accent} />
 
-              <h3 className="mt-5 text-lg font-bold text-[#1F2937] sm:text-xl">
+              <h3 className="mt-6 text-xl font-bold text-[#1F2937] sm:text-2xl">
                 {card.title}
               </h3>
 
@@ -88,7 +73,7 @@ export function WhyViniyogSection() {
 
               {/* Accent bar */}
               <div
-                className="mt-6 h-1 w-14 rounded-full"
+                className="mt-8 h-[3px] w-12 rounded-full"
                 style={{ backgroundColor: card.accent }}
                 aria-hidden
               />
@@ -96,26 +81,6 @@ export function WhyViniyogSection() {
           ))}
         </div>
 
-        {/* Badges row */}
-        <ul
-          className={cn(
-            sectionStyles.contentTop,
-            "flex flex-wrap items-center justify-center gap-3 sm:gap-4"
-          )}
-        >
-          {whyViniyogContent.badges.map((badge) => (
-            <li key={badge.label}>
-              <span className="inline-flex items-center gap-2 rounded-full border border-gray-100 bg-white px-5 py-2.5 text-sm font-medium text-[#374151] shadow-[0_2px_12px_rgba(0,0,0,0.06)]">
-                <span
-                  className="size-2 shrink-0 rounded-full"
-                  style={{ backgroundColor: badge.dot }}
-                  aria-hidden
-                />
-                {badge.label}
-              </span>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );
