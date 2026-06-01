@@ -17,10 +17,10 @@ function FeatureIcon({
 }) {
   return (
     <div
-      className="flex size-12 items-center justify-center rounded-2xl shadow-lg"
+      className="flex size-12 items-center justify-center rounded-2xl"
       style={{
         backgroundColor: accent,
-        boxShadow: `0 10px 24px -6px ${accent}66`,
+        boxShadow: `0 12px 28px -6px ${accent}55`,
       }}
     >
       {icon === "dollar" && (
@@ -46,6 +46,7 @@ export function WhyViniyogSection() {
   return (
     <section id="why-viniyog" className={cn("bg-white", sectionStyles.padding)}>
       <div className={sectionStyles.container}>
+        {/* Header */}
         <header className="mx-auto max-w-3xl text-center">
           <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#111827] sm:text-4xl lg:text-[2.5rem] lg:leading-[1.2]">
             {whyViniyogContent.heading}
@@ -63,6 +64,7 @@ export function WhyViniyogSection() {
           </p>
         </header>
 
+        {/* 2×2 Cards */}
         <div
           className={cn(
             sectionStyles.contentTop,
@@ -72,9 +74,7 @@ export function WhyViniyogSection() {
           {whyViniyogContent.cards.map((card) => (
             <article
               key={card.title}
-              className={cn(
-                "flex min-h-[220px] flex-col rounded-3xl bg-[#F3F4F6] p-6 sm:p-8"
-              )}
+              className="flex min-h-[220px] flex-col rounded-3xl bg-[#F3F4F6] p-6 sm:p-8"
             >
               <FeatureIcon icon={card.icon} accent={card.accent} />
 
@@ -86,8 +86,9 @@ export function WhyViniyogSection() {
                 {card.description}
               </p>
 
+              {/* Accent bar */}
               <div
-                className="mt-6 h-1 w-12 rounded-full"
+                className="mt-6 h-1 w-14 rounded-full"
                 style={{ backgroundColor: card.accent }}
                 aria-hidden
               />
@@ -95,6 +96,7 @@ export function WhyViniyogSection() {
           ))}
         </div>
 
+        {/* Badges row */}
         <ul
           className={cn(
             sectionStyles.contentTop,

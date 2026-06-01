@@ -26,7 +26,7 @@ export const headerAssets = {
 } as const;
 
 export const heroContent = {
-  badge: "Trusted by 50,000+ Young Investors",
+  badge: "Trusted by India's Young Investors",
   headline: "Invest Smarter, Grow Faster",
   subheadline:
     "Viniyog ONE is your AI financial mentor, built for young Indians who want clarity, not confusion.",

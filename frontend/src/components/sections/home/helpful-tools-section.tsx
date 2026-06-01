@@ -5,21 +5,17 @@ import { helpfulToolsContent } from "@/config/site";
 import { sectionStyles } from "@/lib/section-styles";
 import { cn } from "@/lib/utils";
 
-const CTA_PINK = "#E11D48";
+const CTA_PINK = "#D12E6D";
 
 type ToolItem = (typeof helpfulToolsContent.tools)[number];
 
 function ToolIcon({ tool }: { tool: ToolItem }) {
+  const base = "flex size-12 items-center justify-center rounded-xl";
+
   if (tool.icon === "sip") {
     return (
-      <div
-        className="flex size-11 items-center justify-center rounded-xl"
-        style={{ backgroundColor: tool.iconBg }}
-      >
-        <span
-          className="text-sm font-bold"
-          style={{ color: tool.iconColor }}
-        >
+      <div className={base} style={{ backgroundColor: tool.iconBg }}>
+        <span className="text-sm font-extrabold" style={{ color: tool.iconColor }}>
           SIP
         </span>
       </div>
@@ -28,29 +24,15 @@ function ToolIcon({ tool }: { tool: ToolItem }) {
 
   if (tool.icon === "fd") {
     return (
-      <div
-        className="flex size-11 items-center justify-center rounded-xl"
-        style={{ backgroundColor: tool.iconBg }}
-      >
-        <LineChart
-          className="size-6"
-          style={{ color: tool.iconColor }}
-          strokeWidth={2}
-        />
+      <div className={base} style={{ backgroundColor: tool.iconBg }}>
+        <LineChart className="size-6" style={{ color: tool.iconColor }} strokeWidth={2} />
       </div>
     );
   }
 
   return (
-    <div
-      className="flex size-11 items-center justify-center rounded-xl"
-      style={{ backgroundColor: tool.iconBg }}
-    >
-      <TrendingUp
-        className="size-6"
-        style={{ color: tool.iconColor }}
-        strokeWidth={2}
-      />
+    <div className={base} style={{ backgroundColor: tool.iconBg }}>
+      <TrendingUp className="size-6" style={{ color: tool.iconColor }} strokeWidth={2} />
     </div>
   );
 }
@@ -59,7 +41,8 @@ export function HelpfulToolsSection() {
   return (
     <section id="tools" className={cn("bg-white", sectionStyles.padding)}>
       <div className={sectionStyles.container}>
-        <div className="rounded-3xl border border-gray-200/80 bg-[#F3F4F6] px-6 py-12 sm:px-10 sm:py-14 lg:px-14 lg:py-16">
+        <div className="rounded-3xl border border-gray-200/60 bg-[#F3F4F6] px-6 py-12 sm:px-10 sm:py-14 lg:px-14 lg:py-16">
+          {/* Header */}
           <header className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#111827] sm:text-4xl">
               {helpfulToolsContent.headingLine1}
@@ -76,6 +59,7 @@ export function HelpfulToolsSection() {
             </p>
           </header>
 
+          {/* Tool cards */}
           <div
             className={cn(
               sectionStyles.contentTop,
@@ -96,7 +80,7 @@ export function HelpfulToolsSection() {
 
                 <Link
                   href={tool.href}
-                  className="mt-4 inline-flex items-center gap-1 text-sm font-bold transition-opacity hover:opacity-80 sm:text-base"
+                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold transition-opacity hover:opacity-75 sm:text-base"
                   style={{ color: CTA_PINK }}
                 >
                   {helpfulToolsContent.ctaLabel}

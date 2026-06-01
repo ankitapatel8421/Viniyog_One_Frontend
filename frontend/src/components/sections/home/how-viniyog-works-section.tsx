@@ -6,10 +6,6 @@ import { cn } from "@/lib/utils";
 
 const MAGENTA = "#D12E67";
 
-/**
- * SVG geometry — circle size in UI is 200px; viewBox maps 1px ≈ 1 unit.
- * Centers at 1/6, 1/2, 5/6 of 960 width for even spacing.
- */
 const FLOW = {
   w: 960,
   h: 300,
@@ -23,19 +19,14 @@ const FLOW = {
 type WorkStep = (typeof howViniyogWorksContent.steps)[number];
 
 function StepIcon({ icon }: { icon: WorkStep["icon"] }) {
-  if (icon === "conversation") {
-    return <Users className="size-5 text-white" strokeWidth={2} />;
-  }
-  if (icon === "guidance") {
-    return <Signpost className="size-5 text-white" strokeWidth={2} />;
-  }
+  if (icon === "conversation") return <Users className="size-5 text-white" strokeWidth={2} />;
+  if (icon === "guidance") return <Signpost className="size-5 text-white" strokeWidth={2} />;
   return <Smile className="size-5 text-white" strokeWidth={2} />;
 }
 
 function buildFlowPath() {
   const { cy, r, dipY, peakY, cx, w } = FLOW;
   const [c1, c2, c3] = cx;
-
   return [
     `M 8 ${cy}`,
     `L ${c1 - r} ${cy}`,
@@ -48,15 +39,7 @@ function buildFlowPath() {
   ].join(" ");
 }
 
-function FlowArrow({
-  x,
-  y,
-  rotate,
-}: {
-  x: number;
-  y: number;
-  rotate: number;
-}) {
+function FlowArrow({ x, y, rotate }: { x: number; y: number; rotate: number }) {
   return (
     <path
       d="M0 0 L7 3.5 L0 7 Z"
@@ -83,11 +66,8 @@ function FlowPath() {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      {/* Down between Step 1 & 2 */}
       <FlowArrow x={292} y={210} rotate={55} />
-      {/* Up between Step 2 & 3 */}
       <FlowArrow x={640} y={78} rotate={-55} />
-      {/* Down at end */}
       <FlowArrow x={918} y={150} rotate={0} />
     </svg>
   );
@@ -97,11 +77,12 @@ function StepCircle({ item }: { item: WorkStep }) {
   return (
     <article className="relative z-10 flex justify-center">
       <div
-        className="flex size-[200px] flex-col items-center justify-center rounded-full border bg-[#F2F2F2] px-3 text-center shadow-sm"
-        style={{ borderColor: MAGENTA, borderWidth: "1px" }}
+        className="flex size-[200px] flex-col items-center justify-center rounded-full bg-[#F2F2F2] px-3 text-center"
+        style={{ border: `1.5px solid ${MAGENTA}` }}
       >
+        {/* Gradient icon */}
         <div
-          className="flex size-11 items-center justify-center rounded-xl shadow-md"
+          className="flex size-11 items-center justify-center rounded-xl"
           style={{
             background: `linear-gradient(to bottom, ${item.gradient.from}, ${item.gradient.to})`,
             boxShadow: `0 6px 16px -4px ${item.gradient.to}55`,
@@ -110,12 +91,10 @@ function StepCircle({ item }: { item: WorkStep }) {
           <StepIcon icon={item.icon} />
         </div>
 
+        {/* Step badge */}
         <span
           className="mt-2 rounded px-2 py-0.5 text-[10px] font-bold leading-none"
-          style={{
-            color: item.stepColor,
-            backgroundColor: item.stepBadgeBg,
-          }}
+          style={{ color: item.stepColor, backgroundColor: item.stepBadgeBg }}
         >
           {item.step}
         </span>
@@ -141,6 +120,7 @@ export function HowViniyogWorksSection() {
             {howViniyogWorksContent.heading}
           </h2>
 
+          {/* Desktop: connected circles */}
           <div
             className={cn(
               sectionStyles.contentTop,
@@ -157,6 +137,7 @@ export function HowViniyogWorksSection() {
             </div>
           </div>
 
+          {/* Mobile: vertical stack */}
           <div
             className={cn(
               sectionStyles.contentTop,
