@@ -14,7 +14,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { headerAssets, headerNavItems } from "@/config/site";
 import { cn } from "@/lib/utils";
 
@@ -91,6 +90,7 @@ export function SiteHeader() {
             <HeaderNav />
           </div>
 
+          {/* Right side: coin + man icon only */}
           <div className="flex shrink-0 items-center gap-3 sm:gap-4">
             <button
               type="button"
@@ -113,17 +113,6 @@ export function SiteHeader() {
             >
               <User className="size-5 text-gray-600 sm:size-6" strokeWidth={1.8} />
             </button>
-
-            <Avatar size="lg" className="size-9 after:border-0 sm:size-10">
-              <AvatarImage
-                src={headerAssets.profile}
-                alt="Profile"
-                className="object-cover"
-              />
-              <AvatarFallback className="bg-gray-200 text-gray-500">
-                U
-              </AvatarFallback>
-            </Avatar>
           </div>
         </div>
 
