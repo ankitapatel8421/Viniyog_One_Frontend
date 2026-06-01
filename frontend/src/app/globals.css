@@ -138,21 +138,6 @@
   }
 }
 
-/* Section melt — gradient bleed between adjacent sections */
-@utility section-melt-top {
-  position: relative;
-}
-@utility section-melt-top::before {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  top: -40px;
-  height: 80px;
-  background: inherit;
-  filter: blur(24px);
-  pointer-events: none;
-  z-index: 0;
-}
 
 @keyframes partners-marquee {
   from {
