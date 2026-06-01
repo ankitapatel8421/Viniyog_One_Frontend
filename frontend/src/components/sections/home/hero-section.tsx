@@ -27,9 +27,14 @@ export function HeroSection() {
         {/* ── 65% — all content centered ── */}
         <div className="flex w-[65%] shrink-0 flex-col items-center justify-center gap-4 pr-8 text-center">
 
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-gray-50 px-4 py-1.5 text-sm font-medium text-gray-600">
-            <Rocket className="size-4 shrink-0 text-gray-500" aria-hidden />
+          {/* Badge — gradient from snap3 colors */}
+          <div
+            className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold text-white"
+            style={{
+              background: "linear-gradient(90deg, #AD48FF 0%, #C27AFF 40%, #F6339A 80%, #AD40FF 100%)",
+            }}
+          >
+            <Rocket className="size-4 shrink-0 text-white" aria-hidden />
             {heroContent.badge}
           </div>
 
@@ -59,10 +64,11 @@ export function HeroSection() {
 
             <Link
               href={heroContent.secondaryCta.href}
-              className="inline-flex h-11 items-center gap-2 rounded-xl border border-gray-200 bg-white px-6 text-sm font-semibold text-[#1F2937] transition-colors hover:bg-gray-50"
+              className="inline-flex h-11 items-center gap-2 rounded-xl px-6 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+              style={{ backgroundColor: "#F6339A" }}
             >
-              <span className="flex size-5 items-center justify-center rounded-full border border-[#1F2937]">
-                <Play className="size-2.5 fill-[#1F2937] text-[#1F2937]" aria-hidden />
+              <span className="flex size-5 items-center justify-center rounded-full border border-white">
+                <Play className="size-2.5 fill-white text-white" aria-hidden />
               </span>
               {heroContent.secondaryCta.label}
             </Link>
