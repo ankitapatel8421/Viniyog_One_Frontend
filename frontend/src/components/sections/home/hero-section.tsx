@@ -25,8 +25,8 @@ export function HeroSection() {
       <div className={cn("relative", sectionStyles.container)}>
         <div className="flex flex-col items-center gap-8 lg:flex-row lg:items-center lg:gap-0">
 
-          {/* ── Content: full-width mobile → 65% desktop ── */}
-          <div className="flex w-full flex-col items-center text-center lg:w-[65%] lg:shrink-0 lg:items-center lg:pr-10">
+          {/* ── Content: full-width mobile → 65% desktop, shifted 7% from right ── */}
+          <div className="flex w-full flex-col items-center text-center lg:w-[65%] lg:shrink-0 lg:items-center lg:pl-[7%]">
 
             {/* Badge */}
             <div className="inline-flex items-center gap-2 rounded-full bg-[#EDE9FE] px-4 py-1.5 text-sm font-semibold text-black">
@@ -39,12 +39,12 @@ export function HeroSection() {
               Invest Smarter,<br />Grow Faster
             </h1>
 
-            {/* Subheadline */}
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#6B7280] sm:text-base">
+            {/* Subheadline — single line, smaller font */}
+            <p className="mt-4 w-full text-xs leading-relaxed text-[#6B7280] sm:text-sm lg:whitespace-nowrap lg:text-[0.8rem]">
               {heroContent.subheadline}
             </p>
 
-            {/* CTAs — wrap on small, row on sm+ */}
+            {/* CTAs */}
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <Link
                 href={heroContent.primaryCta.href}
@@ -69,7 +69,7 @@ export function HeroSection() {
               </Link>
             </div>
 
-            {/* Trust items — wrap on mobile */}
+            {/* Trust items */}
             <ul className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
               {heroContent.trustItems.map((item) => (
                 <li
@@ -91,8 +91,8 @@ export function HeroSection() {
             </ul>
           </div>
 
-          {/* ── Phone: hidden on mobile, 35% on desktop ── */}
-          <div className="hidden w-full shrink-0 items-center justify-center lg:flex lg:w-[35%]">
+          {/* ── Phone: 35% column, shifted 4% left toward centre ── */}
+          <div className="hidden w-full shrink-0 items-center lg:flex lg:w-[35%] lg:justify-start lg:pl-[0%] lg:pr-[4%]">
             <Image
               src={heroAssets.phone}
               alt="Viniyog ONE app on mobile"
