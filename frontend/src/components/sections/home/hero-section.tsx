@@ -11,12 +11,12 @@ const BRAND_PINK = "#D12E6D";
 export function HeroSection() {
   return (
     <section className="relative overflow-hidden bg-white py-14 sm:py-16 lg:py-20">
-      {/* Pink-lavender wash — left side */}
+      {/* Pink-rose wash — left side */}
       <div
-        className="pointer-events-none absolute -left-24 -top-24 size-[520px] rounded-full bg-[#F9A8D4]/30 blur-[110px]"
+        className="pointer-events-none absolute -left-24 -top-24 size-[520px] rounded-full bg-[#F9A8D4]/35 blur-[110px]"
         aria-hidden
       />
-      {/* Warm glow — right, behind phone */}
+      {/* Warm glow — behind phone */}
       <div
         className="pointer-events-none absolute -right-12 top-4 size-[380px] rounded-full bg-[#FDE68A]/20 blur-[90px]"
         aria-hidden
@@ -24,27 +24,27 @@ export function HeroSection() {
 
       <div className={cn("relative flex min-h-[420px] items-center gap-0", sectionStyles.container)}>
 
-        {/* ── 65% — content ── */}
-        <div className="flex w-[65%] shrink-0 flex-col items-start justify-center gap-5 pr-8">
+        {/* ── 65% — all content centered ── */}
+        <div className="flex w-[65%] shrink-0 flex-col items-center justify-center gap-4 pr-8 text-center">
 
           {/* Badge */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-purple-200 bg-purple-50 px-4 py-1.5 text-sm font-medium text-purple-700">
-            <Rocket className="size-4 shrink-0 text-purple-500" aria-hidden />
+          <div className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-gray-50 px-4 py-1.5 text-sm font-medium text-gray-600">
+            <Rocket className="size-4 shrink-0 text-gray-500" aria-hidden />
             {heroContent.badge}
           </div>
 
-          {/* Headline */}
-          <h1 className="text-4xl font-extrabold leading-[1.1] tracking-tight text-[#1A1A1A] sm:text-5xl lg:text-[3.2rem]">
+          {/* Headline — each word on its own line */}
+          <h1 className="text-4xl font-extrabold leading-[1.12] tracking-tight text-[#1A1A1A] sm:text-5xl lg:text-[3.2rem]">
             Invest Smarter,<br />Grow Faster
           </h1>
 
-          {/* Subheadline */}
-          <p className="text-base leading-relaxed text-[#6B7280] sm:text-lg">
+          {/* Subheadline — single line, smaller size */}
+          <p className="text-sm leading-relaxed text-[#6B7280] sm:text-base">
             {heroContent.subheadline}
           </p>
 
-          {/* CTAs — both on one line */}
-          <div className="flex items-center gap-3">
+          {/* CTAs — both on one line, centered */}
+          <div className="flex items-center justify-center gap-3">
             <Link
               href={heroContent.primaryCta.href}
               className="inline-flex h-11 items-center gap-2 rounded-xl px-6 text-sm font-semibold text-white transition-opacity hover:opacity-90"
@@ -68,8 +68,8 @@ export function HeroSection() {
             </Link>
           </div>
 
-          {/* Trust items — all on one line */}
-          <ul className="flex items-center gap-6">
+          {/* Trust items — all 3 on one line, centered */}
+          <ul className="flex items-center justify-center gap-5">
             {heroContent.trustItems.map((item) => (
               <li
                 key={item}
