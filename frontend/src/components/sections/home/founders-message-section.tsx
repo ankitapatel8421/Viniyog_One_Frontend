@@ -38,7 +38,7 @@ export function FoundersMessageSection() {
   return (
     <section id="founder-message" className={cn("bg-transparent", sectionStyles.padding)}>
       <div className={sectionStyles.container}>
-        <div className="rounded-3xl border border-gray-200/80 bg-[#F3F4F6] p-6 sm:p-8 lg:p-10">
+        <div className="rounded-3xl border border-purple-100 bg-white p-6 sm:p-8 lg:p-10">
           <div className="grid items-start gap-8 lg:grid-cols-[2fr_3fr] lg:gap-12">
             {/* Left — video + founder info */}
             <div className="flex flex-col">

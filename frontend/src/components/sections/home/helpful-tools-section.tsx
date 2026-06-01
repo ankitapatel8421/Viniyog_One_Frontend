@@ -41,7 +41,7 @@ export function HelpfulToolsSection() {
   return (
     <section id="tools" className={cn("bg-transparent", sectionStyles.padding)}>
       <div className={sectionStyles.container}>
-        <div className="rounded-3xl border border-gray-200/60 bg-[#F3F4F6] px-6 py-12 sm:px-10 sm:py-14 lg:px-14 lg:py-16">
+        <div className="px-0">
           {/* Header */}
           <header className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#111827] sm:text-4xl">

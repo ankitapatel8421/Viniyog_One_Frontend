@@ -3,14 +3,17 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 import {
   Briefcase,
   Download,
   GraduationCap,
   Home,
+  Menu,
   PieChart,
   User,
   UserCircle,
+  X,
   type LucideIcon,
 } from "lucide-react";
 
@@ -33,48 +36,43 @@ function isActivePath(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-function HeaderNav() {
-  const pathname = usePathname();
-
+function NavLink({
+  item,
+  active,
+  onClick,
+}: {
+  item: (typeof headerNavItems)[number];
+  active: boolean;
+  onClick?: () => void;
+}) {
+  const Icon = iconMap[item.icon];
   return (
-    <nav
-      className="flex items-center gap-2 overflow-x-auto scrollbar-none"
-      aria-label="Main navigation"
+    <Link
+      href={item.href}
+      onClick={onClick}
+      className={cn(
+        "inline-flex shrink-0 items-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors",
+        active
+          ? "text-white"
+          : "border border-purple-100 bg-white/60 hover:bg-white/90"
+      )}
+      style={active ? { backgroundColor: BRAND, color: "#ffffff" } : { color: BRAND }}
     >
-      {headerNavItems.map((item) => {
-        const active = isActivePath(pathname, item.href);
-        const Icon = iconMap[item.icon];
-
-        return (
-          <Link
-            key={item.href}
-            href={item.href}
-            className={cn(
-              "inline-flex shrink-0 items-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors",
-              active
-                ? "text-white"
-                : "border border-gray-200 bg-white hover:bg-gray-50"
-            )}
-            style={
-              active
-                ? { backgroundColor: BRAND, color: "#ffffff" }
-                : { color: BRAND }
-            }
-          >
-            <Icon className="size-4 shrink-0" strokeWidth={2} aria-hidden />
-            {item.label}
-          </Link>
-        );
-      })}
-    </nav>
+      <Icon className="size-4 shrink-0" strokeWidth={2} aria-hidden />
+      {item.label}
+    </Link>
   );
 }
 
 export function SiteHeader() {
+  const pathname = usePathname();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
   return (
-    <header className="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-md">
-      <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-50 w-full bg-transparent">
+      <div className="relative mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
         <div className="relative flex h-[72px] items-center justify-between">
+          {/* Logo */}
           <Link href="/" className="flex shrink-0 items-center">
             <Image
               src={headerAssets.logo}
@@ -86,11 +84,21 @@ export function SiteHeader() {
             />
           </Link>
 
-          <div className="absolute left-1/2 hidden -translate-x-1/2 lg:block">
-            <HeaderNav />
-          </div>
+          {/* Desktop nav — centred */}
+          <nav
+            className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-2 lg:flex"
+            aria-label="Main navigation"
+          >
+            {headerNavItems.map((item) => (
+              <NavLink
+                key={item.href}
+                item={item}
+                active={isActivePath(pathname, item.href)}
+              />
+            ))}
+          </nav>
 
-          {/* Right side: coin + man icon only */}
+          {/* Right side */}
           <div className="flex shrink-0 items-center gap-3 sm:gap-4">
             <button
               type="button"
@@ -113,12 +121,40 @@ export function SiteHeader() {
             >
               <User className="size-5 text-gray-600 sm:size-6" strokeWidth={1.8} />
             </button>
+
+            {/* Hamburger — mobile only */}
+            <button
+              type="button"
+              className="flex size-9 items-center justify-center rounded-md transition-colors hover:bg-white/50 lg:hidden"
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              onClick={() => setMobileOpen((v) => !v)}
+            >
+              {mobileOpen
+                ? <X className="size-5 text-gray-700" strokeWidth={2} />
+                : <Menu className="size-5 text-gray-700" strokeWidth={2} />
+              }
+            </button>
           </div>
         </div>
 
-        <div className="border-t border-gray-100 pb-3 lg:hidden">
-          <HeaderNav />
-        </div>
+        {/* Mobile dropdown menu */}
+        {mobileOpen && (
+          <nav
+            className="border-t border-purple-100/60 pb-4 pt-3 lg:hidden"
+            aria-label="Mobile navigation"
+          >
+            <div className="flex flex-col gap-2">
+              {headerNavItems.map((item) => (
+                <NavLink
+                  key={item.href}
+                  item={item}
+                  active={isActivePath(pathname, item.href)}
+                  onClick={() => setMobileOpen(false)}
+                />
+              ))}
+            </div>
+          </nav>
+        )}
       </div>
     </header>
   );

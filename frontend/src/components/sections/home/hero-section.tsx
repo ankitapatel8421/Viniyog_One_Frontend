@@ -11,22 +11,22 @@ const BRAND_PINK = "#D12E6D";
 export function HeroSection() {
   return (
     <section className="relative overflow-hidden bg-transparent py-10 sm:py-14 lg:py-20">
-      {/* Pink-rose wash */}
+      {/* Soft pink glow around text — clipped to section, no bleed into header */}
       <div
-        className="pointer-events-none absolute -left-24 -top-24 size-[420px] rounded-full bg-[#F9A8D4]/35 blur-[100px] sm:size-[520px]"
+        className="pointer-events-none absolute left-0 top-[15%] size-[380px] rounded-full bg-[#F9A8D4]/25 blur-[110px] sm:size-[480px]"
         aria-hidden
       />
-      {/* Warm glow */}
+      {/* Warm right glow */}
       <div
-        className="pointer-events-none absolute -right-12 top-4 size-[300px] rounded-full bg-[#FDE68A]/20 blur-[80px] sm:size-[380px]"
+        className="pointer-events-none absolute -right-12 top-[20%] size-[280px] rounded-full bg-[#FDE68A]/15 blur-[90px] sm:size-[360px]"
         aria-hidden
       />
 
       <div className={cn("relative", sectionStyles.container)}>
-        <div className="flex flex-col items-center gap-8 lg:flex-row lg:items-center lg:gap-0">
+        <div className="flex flex-col items-center gap-8 lg:flex-row lg:items-stretch lg:gap-0">
 
-          {/* ── Content: full-width mobile → 65% desktop, shifted 7% from right ── */}
-          <div className="flex w-full flex-col items-center text-center lg:w-[65%] lg:shrink-0 lg:items-center lg:pl-[7%]">
+          {/* ── Content: 65% left column, spreads to match phone height ── */}
+          <div className="flex w-full flex-col items-center text-center lg:w-[65%] lg:items-center lg:justify-center lg:gap-4">
 
             {/* Badge */}
             <div className="inline-flex items-center gap-2 rounded-full bg-[#EDE9FE] px-4 py-1.5 text-sm font-semibold text-black">
@@ -35,17 +35,17 @@ export function HeroSection() {
             </div>
 
             {/* Headline */}
-            <h1 className="mt-4 text-3xl font-bold leading-[1.1] tracking-tight text-[#2D2D2D] sm:text-4xl md:text-5xl lg:text-[3.2rem]">
+            <h1 className="mt-4 text-3xl font-semibold leading-[1.1] tracking-tight text-[#2D2D2D] sm:text-4xl md:text-5xl lg:mt-0 lg:text-[3.2rem]">
               Invest Smarter,<br />Grow Faster
             </h1>
 
-            {/* Subheadline — single line, smaller font */}
-            <p className="mt-4 w-full text-xs leading-relaxed text-[#6B7280] sm:text-sm lg:whitespace-nowrap lg:text-[0.8rem]">
+            {/* Subheadline */}
+            <p className="mt-4 w-full text-sm leading-relaxed text-[#6B7280] sm:text-base lg:mt-0 lg:text-[1rem]">
               {heroContent.subheadline}
             </p>
 
             {/* CTAs */}
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3 lg:mt-0">
               <Link
                 href={heroContent.primaryCta.href}
                 className="inline-flex h-11 items-center gap-2 rounded-xl px-5 text-sm font-semibold text-white transition-opacity hover:opacity-90 sm:px-6"
@@ -70,7 +70,7 @@ export function HeroSection() {
             </div>
 
             {/* Trust items */}
-            <ul className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            <ul className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 lg:mt-0">
               {heroContent.trustItems.map((item) => (
                 <li
                   key={item}
@@ -91,14 +91,14 @@ export function HeroSection() {
             </ul>
           </div>
 
-          {/* ── Phone: 35% column, shifted 4% left toward centre ── */}
-          <div className="hidden w-full shrink-0 items-center lg:flex lg:w-[35%] lg:justify-start lg:pl-[0%] lg:pr-[4%]">
+          {/* ── Phone: 35% right column, fills the same height as content ── */}
+          <div className="hidden w-full items-center justify-center lg:flex lg:w-[35%]">
             <Image
               src={heroAssets.phone}
               alt="Viniyog ONE app on mobile"
               width={260}
               height={520}
-              className="h-auto w-full max-w-[200px] drop-shadow-2xl xl:max-w-[240px]"
+              className="h-full max-h-[420px] w-auto object-contain drop-shadow-2xl"
               priority
             />
           </div>

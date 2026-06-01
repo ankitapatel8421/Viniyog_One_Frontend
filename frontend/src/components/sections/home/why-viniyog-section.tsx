@@ -40,7 +40,7 @@ export function WhyViniyogSection() {
 
         {/* Header — full-width, very large heading */}
         <header className="text-center">
-          <h2 className="text-3xl font-bold leading-[1.05] tracking-tight text-[#2D2D2D] sm:text-4xl md:text-5xl lg:text-[4rem] xl:text-[4.5rem]">
+          <h2 className="text-2xl font-bold leading-[0.95] tracking-tight text-[#2D2D2D] sm:text-3xl md:text-4xl lg:text-[2.8rem] xl:text-[3.2rem]">
             {whyViniyogContent.heading}
           </h2>
           <p className="mt-4 text-base text-[#6B7280] sm:text-lg">
@@ -56,7 +56,8 @@ export function WhyViniyogSection() {
           {whyViniyogContent.cards.map((card) => (
             <article
               key={card.title}
-              className="flex min-h-[180px] flex-col rounded-2xl bg-[#F3F4F6] p-6 sm:min-h-[200px] sm:rounded-3xl sm:p-8 lg:p-10"
+              className="feature-card flex min-h-[180px] cursor-pointer flex-col rounded-2xl bg-white/80 p-6 shadow-sm ring-1 ring-black/5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-[4%] hover:shadow-md sm:min-h-[200px] sm:rounded-3xl sm:p-8 lg:p-10"
+              style={{ "--card-hover-bg": `${card.accent}18` } as React.CSSProperties}
             >
               {/* Icon */}
               <FeatureIcon icon={card.icon} accent={card.accent} />

@@ -2,14 +2,42 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* ── Alte Haas Grotesk (self-hosted) ── */
+/* Place AlteHaasGrotesk.woff2 + AlteHaasGroteskBold.woff2 in /public/fonts/ */
+@font-face {
+  font-family: "Alte Haas Grotesk";
+  src: url("/fonts/AlteHaasGrotesk.woff2") format("woff2"),
+       url("/fonts/AlteHaasGrotesk.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alte Haas Grotesk";
+  src: url("/fonts/AlteHaasGroteskBold.woff2") format("woff2"),
+       url("/fonts/AlteHaasGroteskBold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* Brand tokens → Tailwind utilities */
+  --color-brand-pink:         var(--brand-pink);
+  --color-brand-purple:       var(--brand-purple);
+  --color-brand-pink-light:   var(--brand-pink-light);
+  --color-brand-yellow-light: var(--brand-yellow-light);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  /* Alte Haas Grotesk is primary; Outfit is fallback until font files are added */
+  --font-sans: "Alte Haas Grotesk", var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Alte Haas Grotesk", var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-inter: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sf-pro: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, ui-sans-serif, sans-serif;
   --font-mono: ui-monospace, monospace;
-  --font-heading: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -49,14 +77,20 @@
 }
 
 :root {
+  /* ── Brand palette (Figma: viniyog.one) ── */
+  --brand-pink:         oklch(0.49 0.19 355);   /* #CF2B70 */
+  --brand-purple:       oklch(0.49 0.27 275);   /* #7C3AED */
+  --brand-pink-light:   oklch(0.83 0.11 355);   /* #F9A8D4 */
+  --brand-yellow-light: oklch(0.94 0.10 85);    /* #FDE68A */
+
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.49 0.19 355);              /* #CF2B70 brand pink */
+  --primary-foreground: oklch(1 0 0);           /* white */
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
@@ -66,7 +100,7 @@
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --ring: oklch(0.49 0.19 355);                 /* matches primary */
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -75,12 +109,12 @@
   --radius: 0.625rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.49 0.19 355);
+  --sidebar-primary-foreground: oklch(1 0 0);
   --sidebar-accent: oklch(0.97 0 0);
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar-ring: oklch(0.49 0.19 355);
 }
 
 .dark {
@@ -90,8 +124,8 @@
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
+  --primary: oklch(0.49 0.19 355);              /* keep brand pink in dark mode */
+  --primary-foreground: oklch(1 0 0);
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
@@ -121,17 +155,21 @@
   * {
     @apply border-border outline-ring/50;
   }
+  .feature-card:hover {
+    background-color: var(--card-hover-bg, rgba(255,255,255,0.9));
+  }
   body {
     @apply text-foreground;
+    min-height: 100vh;
     background: linear-gradient(
       160deg,
-      #fff9fb 0%,
-      #fff5f8 15%,
-      #ffffff 40%,
-      #fffcf5 70%,
-      #ffffff 100%
+      #fff5f8 0%,
+      #f7f4ff 28%,
+      #fff8fb 50%,
+      #f5f0ff 72%,
+      #ffe8f3 100%
     );
-    min-height: 100vh;
+    background-attachment: fixed;
   }
   html {
     @apply font-sans;
@@ -151,4 +189,19 @@
 @utility animate-partners-marquee {
   animation: partners-marquee 40s linear infinite;
   will-change: transform;
+}
+
+@utility bg-brand-gradient {
+  background: linear-gradient(135deg, var(--brand-purple) 0%, var(--brand-pink) 100%);
+}
+
+@utility bg-brand-gradient-blue {
+  background: linear-gradient(135deg, #1E3A8A 0%, var(--brand-purple) 100%);
+}
+
+@utility text-brand-gradient {
+  background: linear-gradient(135deg, var(--brand-purple) 0%, var(--brand-pink) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
