@@ -124,38 +124,32 @@ export function HowViniyogWorksSection() {
     <section id="how-it-works" className={cn("bg-transparent", sectionStyles.padding)}>
       <div className={sectionStyles.container}>
 
-        {/* Container with 2px #CF2B70 border — matches Figma spec */}
-        <div
-          className="rounded-3xl bg-[#F3F4F6] px-4 py-10 sm:px-8 sm:py-12 lg:px-10 lg:py-14"
-          style={{ border: `2px solid ${BORDER}` }}
-        >
-          <h2 className="text-center text-2xl font-bold tracking-tight text-[#111827] sm:text-3xl lg:text-4xl">
-            {howViniyogWorksContent.heading}
-          </h2>
+        <h2 className="text-center text-2xl font-bold tracking-tight text-[#111827] sm:text-3xl lg:text-4xl">
+          {howViniyogWorksContent.heading}
+        </h2>
 
-          {/* Desktop: 3 circles with SVG connecting path */}
-          <div className={cn(sectionStyles.contentTop, "relative mx-auto hidden w-full max-w-[960px] lg:block")}>
-            <div className="relative h-[300px] w-full">
-              <FlowPath />
-              <div className="absolute inset-0 grid grid-cols-3 items-center">
-                {howViniyogWorksContent.steps.map((item) => (
-                  <StepCircle key={item.step} item={item} />
-                ))}
-              </div>
+        {/* Desktop: 3 circles with SVG connecting path */}
+        <div className={cn(sectionStyles.contentTop, "relative mx-auto hidden w-full max-w-[960px] lg:block")}>
+          <div className="relative h-[300px] w-full">
+            <FlowPath />
+            <div className="absolute inset-0 grid grid-cols-3 items-center">
+              {howViniyogWorksContent.steps.map((item) => (
+                <StepCircle key={item.step} item={item} />
+              ))}
             </div>
           </div>
+        </div>
 
-          {/* Mobile/tablet: vertical stack */}
-          <div className={cn(sectionStyles.contentTop, "flex flex-col items-center gap-6 lg:hidden")}>
-            {howViniyogWorksContent.steps.map((item, i) => (
-              <div key={item.step} className="flex flex-col items-center gap-2">
-                <StepCircle item={item} />
-                {i < howViniyogWorksContent.steps.length - 1 && (
-                  <div className="h-6 w-0.5 rounded-full" style={{ backgroundColor: BORDER }} />
-                )}
-              </div>
-            ))}
-          </div>
+        {/* Mobile/tablet: vertical stack with connector lines */}
+        <div className={cn(sectionStyles.contentTop, "flex flex-col items-center gap-6 lg:hidden")}>
+          {howViniyogWorksContent.steps.map((item, i) => (
+            <div key={item.step} className="flex flex-col items-center gap-2">
+              <StepCircle item={item} />
+              {i < howViniyogWorksContent.steps.length - 1 && (
+                <div className="h-6 w-0.5 rounded-full" style={{ backgroundColor: BORDER }} />
+              )}
+            </div>
+          ))}
         </div>
 
       </div>
