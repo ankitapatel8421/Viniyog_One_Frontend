@@ -51,8 +51,8 @@ export function WhyViniyogSection() {
           </p>
         </header>
 
-        {/* 2×2 grid — larger row gap than column gap */}
-        <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2 lg:gap-x-7 lg:gap-y-7">
+        {/* 2×2 grid — 20% side margins, 5% col gap, 7% row gap */}
+        <div className="mt-10 grid grid-cols-1 gap-y-4 sm:mx-[10%] sm:grid-cols-2 sm:gap-x-[5%] sm:gap-y-[7%] lg:mx-[20%]">
           {whyViniyogContent.cards.map((card) => (
             <article
               key={card.title}
