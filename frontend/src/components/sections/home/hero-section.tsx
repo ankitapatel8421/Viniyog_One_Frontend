@@ -1,7 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import { CircleCheck, Play, Rocket } from "lucide-react";
 
-import { heroContent } from "@/config/site";
+import { heroAssets, heroContent } from "@/config/site";
 import { sectionStyles } from "@/lib/section-styles";
 import { cn } from "@/lib/utils";
 
@@ -10,25 +11,22 @@ const BRAND_PINK = "#D12E6D";
 export function HeroSection() {
   return (
     <section className="relative overflow-hidden bg-white py-14 sm:py-16 lg:py-20">
-      {/* Pink-lavender wash — left side only, matches Figma */}
+      {/* Pink-lavender wash — left side */}
       <div
         className="pointer-events-none absolute -left-24 -top-24 size-[520px] rounded-full bg-[#F9A8D4]/30 blur-[110px]"
         aria-hidden
       />
-      {/* Subtle warm glow — top right, behind phone */}
+      {/* Warm glow — right, behind phone */}
       <div
         className="pointer-events-none absolute -right-12 top-4 size-[380px] rounded-full bg-[#FDE68A]/20 blur-[90px]"
         aria-hidden
       />
 
-      <div
-        className={cn(
-          "relative flex min-h-[400px] items-center",
-          sectionStyles.container
-        )}
-      >
-        {/* ── Centre content block ── */}
-        <div className="flex w-full flex-col items-center text-center">
+      <div className={cn("relative flex min-h-[420px] items-center gap-0", sectionStyles.container)}>
+
+        {/* ── 65% — content ── */}
+        <div className="flex w-[65%] shrink-0 flex-col items-start justify-center gap-5 pr-8">
+
           {/* Badge */}
           <div className="inline-flex items-center gap-2 rounded-full border border-purple-200 bg-purple-50 px-4 py-1.5 text-sm font-medium text-purple-700">
             <Rocket className="size-4 shrink-0 text-purple-500" aria-hidden />
@@ -36,20 +34,20 @@ export function HeroSection() {
           </div>
 
           {/* Headline */}
-          <h1 className="mt-5 max-w-2xl text-4xl font-extrabold leading-[1.1] tracking-tight text-[#1A1A1A] sm:text-5xl lg:text-[3.2rem]">
+          <h1 className="text-4xl font-extrabold leading-[1.1] tracking-tight text-[#1A1A1A] sm:text-5xl lg:text-[3.2rem]">
             {heroContent.headline}
           </h1>
 
           {/* Subheadline */}
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#6B7280] sm:text-lg">
+          <p className="text-base leading-relaxed text-[#6B7280] sm:text-lg">
             {heroContent.subheadline}
           </p>
 
-          {/* CTAs */}
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+          {/* CTAs — both on one line */}
+          <div className="flex items-center gap-3">
             <Link
               href={heroContent.primaryCta.href}
-              className="inline-flex h-11 items-center gap-2 rounded-xl px-6 text-sm font-semibold text-white transition-opacity hover:opacity-90 sm:text-base"
+              className="inline-flex h-11 items-center gap-2 rounded-xl px-6 text-sm font-semibold text-white transition-opacity hover:opacity-90"
               style={{
                 backgroundColor: BRAND_PINK,
                 boxShadow: "0 6px 22px rgba(209,46,109,0.30)",
@@ -61,7 +59,7 @@ export function HeroSection() {
 
             <Link
               href={heroContent.secondaryCta.href}
-              className="inline-flex h-11 items-center gap-2 rounded-xl border border-gray-200 bg-white px-6 text-sm font-semibold text-[#1F2937] transition-colors hover:bg-gray-50 sm:text-base"
+              className="inline-flex h-11 items-center gap-2 rounded-xl border border-gray-200 bg-white px-6 text-sm font-semibold text-[#1F2937] transition-colors hover:bg-gray-50"
             >
               <span className="flex size-5 items-center justify-center rounded-full border border-[#1F2937]">
                 <Play className="size-2.5 fill-[#1F2937] text-[#1F2937]" aria-hidden />
@@ -70,8 +68,8 @@ export function HeroSection() {
             </Link>
           </div>
 
-          {/* Trust items */}
-          <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+          {/* Trust items — all on one line */}
+          <ul className="flex items-center gap-6">
             {heroContent.trustItems.map((item) => (
               <li
                 key={item}
@@ -87,6 +85,19 @@ export function HeroSection() {
             ))}
           </ul>
         </div>
+
+        {/* ── 35% — phone ── */}
+        <div className="flex w-[35%] shrink-0 items-center justify-center">
+          <Image
+            src={heroAssets.phone}
+            alt="Viniyog ONE app on mobile"
+            width={260}
+            height={520}
+            className="h-auto w-full max-w-[240px] drop-shadow-2xl"
+            priority
+          />
+        </div>
+
       </div>
     </section>
   );
