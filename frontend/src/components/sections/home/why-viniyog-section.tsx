@@ -35,7 +35,7 @@ function FeatureIcon({ icon, accent }: { icon: FeatureCard["icon"]; accent: stri
 
 export function WhyViniyogSection() {
   return (
-    <section id="why-viniyog" className={cn("bg-transparent", sectionStyles.padding)}>
+    <section id="why-viniyog" className="bg-transparent pb-10 pt-4 sm:pb-12 sm:pt-6 lg:pb-14 lg:pt-8">
       <div className={sectionStyles.container}>
 
         {/* Header — full-width, very large heading */}
