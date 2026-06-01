@@ -1,4 +1,4 @@
-import { BookOpen, DollarSign, Smile, Sparkles } from "lucide-react";
+import { DollarSign, GraduationCap, Smile, TrendingUp } from "lucide-react";
 
 import { whyViniyogContent } from "@/config/site";
 import { sectionStyles } from "@/lib/section-styles";
@@ -8,35 +8,26 @@ const BRAND_PINK = "#D12E6D";
 
 type FeatureCard = (typeof whyViniyogContent.cards)[number];
 
-function FeatureIcon({
-  icon,
-  accent,
-}: {
-  icon: FeatureCard["icon"];
-  accent: string;
-}) {
+function FeatureIcon({ icon, accent }: { icon: FeatureCard["icon"]; accent: string }) {
   return (
     <div
-      className="flex size-12 items-center justify-center rounded-2xl shadow-lg"
-      style={{
-        backgroundColor: accent,
-        boxShadow: `0 10px 24px -6px ${accent}66`,
-      }}
+      className="flex size-[76px] shrink-0 items-center justify-center rounded-[22px]"
+      style={{ backgroundColor: accent }}
     >
       {icon === "dollar" && (
-        <DollarSign className="size-6 text-white" strokeWidth={2.5} />
+        <DollarSign className="size-10 text-white" strokeWidth={2.2} />
       )}
       {icon === "ai" && (
-        <span className="flex items-center gap-0.5 text-base font-bold text-white">
+        <span className="flex items-end gap-0.5 text-[22px] font-black leading-none text-white">
           Ai
-          <Sparkles className="size-3.5" strokeWidth={2.5} />
+          <TrendingUp className="mb-0.5 size-4 text-white" strokeWidth={2.5} />
         </span>
       )}
       {icon === "smile" && (
-        <Smile className="size-6 text-white" strokeWidth={2.5} />
+        <Smile className="size-10 text-white" strokeWidth={2.2} />
       )}
       {icon === "book" && (
-        <BookOpen className="size-6 text-white" strokeWidth={2.5} />
+        <GraduationCap className="size-10 text-white" strokeWidth={2.2} />
       )}
     </div>
   );
@@ -44,18 +35,15 @@ function FeatureIcon({
 
 export function WhyViniyogSection() {
   return (
-    <section id="why-viniyog" className={cn("bg-white", sectionStyles.padding)}>
+    <section id="why-viniyog" className="bg-transparent pb-10 pt-4 sm:pb-12 sm:pt-6 lg:pb-14 lg:pt-8">
       <div className={sectionStyles.container}>
-        <header className="mx-auto max-w-3xl text-center">
-          <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#111827] sm:text-4xl lg:text-[2.5rem] lg:leading-[1.2]">
+
+        {/* Header — full-width, very large heading */}
+        <header className="text-center">
+          <h2 className="text-2xl font-bold leading-[0.95] tracking-tight text-[#2D2D2D] sm:text-3xl md:text-4xl lg:text-[2.8rem] xl:text-[3.2rem]">
             {whyViniyogContent.heading}
           </h2>
-          <p
-            className={cn(
-              sectionStyles.headerSubtitle,
-              "text-base text-[#6B7280] sm:text-lg"
-            )}
-          >
+          <p className="mt-4 text-base text-[#6B7280] sm:text-lg">
             {whyViniyogContent.subheadingPrefix}
             <span className="font-semibold" style={{ color: BRAND_PINK }}>
               {whyViniyogContent.subheadingHighlight}
@@ -63,31 +51,30 @@ export function WhyViniyogSection() {
           </p>
         </header>
 
-        <div
-          className={cn(
-            sectionStyles.contentTop,
-            "grid gap-5 sm:grid-cols-2 sm:gap-6 lg:gap-8"
-          )}
-        >
+        {/* 2×2 grid — 20% side margins, 5% col gap, 7% row gap */}
+        <div className="mt-10 grid grid-cols-1 gap-y-4 sm:mx-[10%] sm:grid-cols-2 sm:gap-x-[5%] sm:gap-y-[7%] lg:mx-[20%]">
           {whyViniyogContent.cards.map((card) => (
             <article
               key={card.title}
-              className={cn(
-                "flex min-h-[220px] flex-col rounded-3xl bg-[#F3F4F6] p-6 sm:p-8"
-              )}
+              className="feature-card flex min-h-[180px] cursor-pointer flex-col rounded-2xl bg-white/80 p-6 shadow-sm ring-1 ring-black/5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-[4%] hover:shadow-md sm:min-h-[200px] sm:rounded-3xl sm:p-8 lg:p-10"
+              style={{ "--card-hover-bg": `${card.accent}18` } as React.CSSProperties}
             >
+              {/* Icon */}
               <FeatureIcon icon={card.icon} accent={card.accent} />
 
-              <h3 className="mt-5 text-lg font-bold text-[#1F2937] sm:text-xl">
+              {/* Title */}
+              <h3 className="mt-5 text-xl font-bold text-[#1F2937] sm:text-2xl">
                 {card.title}
               </h3>
 
+              {/* Description */}
               <p className="mt-2 flex-1 text-sm leading-relaxed text-[#6B7280] sm:text-base">
                 {card.description}
               </p>
 
+              {/* Accent bar — bottom left */}
               <div
-                className="mt-6 h-1 w-12 rounded-full"
+                className="mt-7 h-[3.5px] w-12 rounded-full"
                 style={{ backgroundColor: card.accent }}
                 aria-hidden
               />
@@ -95,25 +82,6 @@ export function WhyViniyogSection() {
           ))}
         </div>
 
-        <ul
-          className={cn(
-            sectionStyles.contentTop,
-            "flex flex-wrap items-center justify-center gap-3 sm:gap-4"
-          )}
-        >
-          {whyViniyogContent.badges.map((badge) => (
-            <li key={badge.label}>
-              <span className="inline-flex items-center gap-2 rounded-full border border-gray-100 bg-white px-5 py-2.5 text-sm font-medium text-[#374151] shadow-[0_2px_12px_rgba(0,0,0,0.06)]">
-                <span
-                  className="size-2 shrink-0 rounded-full"
-                  style={{ backgroundColor: badge.dot }}
-                  aria-hidden
-                />
-                {badge.label}
-              </span>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );

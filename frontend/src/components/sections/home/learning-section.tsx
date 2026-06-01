@@ -1,11 +1,5 @@
 import Link from "next/link";
-import {
-  Check,
-  Flame,
-  GraduationCap,
-  MessageCircle,
-  User,
-} from "lucide-react";
+import { Check, Flame, GraduationCap, MessageCircle, User } from "lucide-react";
 
 import { learningSectionContent } from "@/config/site";
 import { sectionStyles } from "@/lib/section-styles";
@@ -17,12 +11,12 @@ type StatItem = (typeof learningSectionContent.stats)[number];
 
 function StatIcon({ icon, color }: { icon: StatItem["icon"]; color: string }) {
   if (icon === "flame") {
-    return <Flame className="size-8" style={{ color }} fill={color} strokeWidth={1.5} />;
+    return <Flame className="size-9" style={{ color }} fill={color} strokeWidth={1.5} />;
   }
   if (icon === "questions") {
     return (
-      <span className="relative inline-flex size-9 items-center justify-center">
-        <User className="absolute -left-0.5 size-7" style={{ color }} strokeWidth={2} />
+      <span className="relative inline-flex size-10 items-center justify-center">
+        <User className="absolute -left-0.5 size-8" style={{ color }} strokeWidth={2} />
         <MessageCircle
           className="absolute -right-0.5 bottom-0 size-5"
           style={{ color }}
@@ -31,13 +25,21 @@ function StatIcon({ icon, color }: { icon: StatItem["icon"]; color: string }) {
       </span>
     );
   }
-  return <Check className="size-8" style={{ color }} strokeWidth={2.5} />;
+  return (
+    <span
+      className="flex size-9 items-center justify-center rounded-full"
+      style={{ backgroundColor: `${color}18` }}
+    >
+      <Check className="size-6" style={{ color }} strokeWidth={2.5} />
+    </span>
+  );
 }
 
 export function LearningSection() {
   return (
-    <section id="learning" className={cn("bg-white", sectionStyles.padding)}>
+    <section id="learning" className={cn("bg-transparent", sectionStyles.padding)}>
       <div className={sectionStyles.container}>
+        {/* Header */}
         <header className="mx-auto max-w-3xl text-center">
           <h2 className="text-3xl font-bold tracking-tight text-[#111827] sm:text-4xl lg:text-[2.5rem] lg:leading-tight">
             {learningSectionContent.heading}
@@ -52,6 +54,7 @@ export function LearningSection() {
           </p>
         </header>
 
+        {/* Stat cards */}
         <div
           className={cn(
             sectionStyles.contentTop,
@@ -61,10 +64,10 @@ export function LearningSection() {
           {learningSectionContent.stats.map((stat) => (
             <article
               key={stat.label}
-              className="flex flex-col items-center rounded-2xl border border-gray-100 bg-white px-6 py-8 text-center shadow-[0_2px_16px_rgba(0,0,0,0.04)]"
+              className="flex flex-col items-center rounded-2xl border border-gray-100 bg-white px-6 py-8 text-center shadow-[0_2px_20px_rgba(0,0,0,0.05)]"
             >
               <StatIcon icon={stat.icon} color={stat.iconColor} />
-              <p className="mt-4 text-2xl font-bold text-[#111827] sm:text-3xl">
+              <p className="mt-4 text-3xl font-extrabold text-[#111827]">
                 {stat.value}
               </p>
               <p className="mt-1 text-sm text-[#6B7280] sm:text-base">
@@ -74,6 +77,7 @@ export function LearningSection() {
           ))}
         </div>
 
+        {/* CTA */}
         <div className={cn(sectionStyles.contentTop, "flex justify-center")}>
           <Link
             href={learningSectionContent.cta.href}
