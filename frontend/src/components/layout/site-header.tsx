@@ -9,6 +9,7 @@ import {
   GraduationCap,
   Home,
   PieChart,
+  User,
   UserCircle,
   type LucideIcon,
 } from "lucide-react";
@@ -103,6 +104,14 @@ export function SiteHeader() {
                 height={32}
                 className="size-7 object-contain sm:size-8"
               />
+            </button>
+
+            <button
+              type="button"
+              className="flex size-9 items-center justify-center rounded-full bg-gray-100 transition-colors hover:bg-gray-200 sm:size-10"
+              aria-label="Profile"
+            >
+              <User className="size-5 text-gray-600 sm:size-6" strokeWidth={1.8} />
             </button>
 
             <Avatar size="lg" className="size-9 after:border-0 sm:size-10">
