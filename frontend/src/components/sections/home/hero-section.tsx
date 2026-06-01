@@ -10,7 +10,7 @@ const BRAND_PINK = "#D12E6D";
 
 export function HeroSection() {
   return (
-    <section className="relative overflow-hidden bg-white py-14 sm:py-16 lg:py-20">
+    <section className="relative overflow-hidden bg-transparent py-14 sm:py-16 lg:py-20">
       {/* Pink-rose wash — left side */}
       <div
         className="pointer-events-none absolute -left-24 -top-24 size-[520px] rounded-full bg-[#F9A8D4]/35 blur-[110px]"

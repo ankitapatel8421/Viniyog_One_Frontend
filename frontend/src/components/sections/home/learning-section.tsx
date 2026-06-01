@@ -37,7 +37,7 @@ function StatIcon({ icon, color }: { icon: StatItem["icon"]; color: string }) {
 
 export function LearningSection() {
   return (
-    <section id="learning" className={cn("bg-white", sectionStyles.padding)}>
+    <section id="learning" className={cn("bg-transparent", sectionStyles.padding)}>
       <div className={sectionStyles.container}>
         {/* Header */}
         <header className="mx-auto max-w-3xl text-center">

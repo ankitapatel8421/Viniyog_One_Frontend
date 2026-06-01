@@ -38,7 +38,7 @@ export function PartnersMarqueeSection() {
 
   return (
     <section
-      className={cn("bg-white", sectionStyles.padding)}
+      className={cn("bg-transparent", sectionStyles.padding)}
       aria-label="Partner brands"
     >
       <div className="relative overflow-hidden">

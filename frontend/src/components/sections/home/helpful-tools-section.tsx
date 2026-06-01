@@ -39,7 +39,7 @@ function ToolIcon({ tool }: { tool: ToolItem }) {
 
 export function HelpfulToolsSection() {
   return (
-    <section id="tools" className={cn("bg-white", sectionStyles.padding)}>
+    <section id="tools" className={cn("bg-transparent", sectionStyles.padding)}>
       <div className={sectionStyles.container}>
         <div className="rounded-3xl border border-gray-200/60 bg-[#F3F4F6] px-6 py-12 sm:px-10 sm:py-14 lg:px-14 lg:py-16">
           {/* Header */}

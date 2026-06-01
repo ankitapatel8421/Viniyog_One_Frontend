@@ -9,7 +9,7 @@ export function WhyViniyogExistsSection() {
   return (
     <section
       id="why-viniyog-exists"
-      className={cn("bg-white", sectionStyles.padding)}
+      className={cn("bg-transparent", sectionStyles.padding)}
     >
       <div className={sectionStyles.container}>
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">

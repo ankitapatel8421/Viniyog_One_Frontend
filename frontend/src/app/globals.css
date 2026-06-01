@@ -7,9 +7,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, monospace;
-  --font-heading: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -122,11 +122,36 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply text-foreground;
+    background: linear-gradient(
+      160deg,
+      #fff9fb 0%,
+      #fff5f8 15%,
+      #ffffff 40%,
+      #fffcf5 70%,
+      #ffffff 100%
+    );
+    min-height: 100vh;
   }
   html {
     @apply font-sans;
   }
+}
+
+/* Section melt — gradient bleed between adjacent sections */
+@utility section-melt-top {
+  position: relative;
+}
+@utility section-melt-top::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: -40px;
+  height: 80px;
+  background: inherit;
+  filter: blur(24px);
+  pointer-events: none;
+  z-index: 0;
 }
 
 @keyframes partners-marquee {

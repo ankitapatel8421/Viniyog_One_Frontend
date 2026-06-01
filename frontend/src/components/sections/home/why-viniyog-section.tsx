@@ -44,7 +44,7 @@ function FeatureIcon({
 
 export function WhyViniyogSection() {
   return (
-    <section id="why-viniyog" className={cn("bg-white", sectionStyles.padding)}>
+    <section id="why-viniyog" className={cn("bg-transparent", sectionStyles.padding)}>
       <div className={sectionStyles.container}>
         {/* Header */}
         <header className="mx-auto max-w-3xl text-center">

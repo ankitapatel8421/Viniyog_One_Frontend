@@ -113,7 +113,7 @@ function StepCircle({ item }: { item: WorkStep }) {
 
 export function HowViniyogWorksSection() {
   return (
-    <section id="how-it-works" className={cn("bg-white", sectionStyles.padding)}>
+    <section id="how-it-works" className={cn("bg-transparent", sectionStyles.padding)}>
       <div className={sectionStyles.container}>
         <div className="rounded-3xl bg-[#F2F2F2] px-4 py-10 sm:px-8 sm:py-12 lg:px-10 lg:py-14">
           <h2 className="text-center text-3xl font-bold tracking-tight text-[#111827] sm:text-4xl">
