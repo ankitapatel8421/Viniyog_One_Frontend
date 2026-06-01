@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CircleCheck, Play, Rocket } from "lucide-react";
+import { Play, Rocket } from "lucide-react";
 
 import { heroAssets, heroContent } from "@/config/site";
 import { sectionStyles } from "@/lib/section-styles";
@@ -74,18 +74,22 @@ export function HeroSection() {
             </Link>
           </div>
 
-          {/* Trust items — all 3 on one line, centered */}
+          {/* Trust items — green filled circle with white tick */}
           <ul className="flex items-center justify-center gap-5">
             {heroContent.trustItems.map((item) => (
               <li
                 key={item}
                 className="flex items-center gap-1.5 text-sm font-medium text-[#374151]"
               >
-                <CircleCheck
-                  className="size-4 shrink-0 text-[#22C55E]"
-                  strokeWidth={2.5}
+                <span
+                  className="flex size-4 shrink-0 items-center justify-center rounded-full"
+                  style={{ backgroundColor: "#22C55E" }}
                   aria-hidden
-                />
+                >
+                  <svg width="8" height="6" viewBox="0 0 8 6" fill="none">
+                    <path d="M1 3L3 5L7 1" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </span>
                 {item}
               </li>
             ))}

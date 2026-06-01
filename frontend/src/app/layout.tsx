@@ -18,6 +18,10 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  icons: {
+    icon: "/images/header/Viniyog-logo.png",
+    apple: "/images/header/Viniyog-logo.png",
+  },
 };
 
 export default function RootLayout({
