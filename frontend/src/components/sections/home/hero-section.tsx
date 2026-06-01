@@ -35,7 +35,7 @@ export function HeroSection() {
             </div>
 
             {/* Headline */}
-            <h1 className="mt-4 text-3xl font-extrabold leading-[1.1] tracking-tight text-[#1A1A1A] sm:text-4xl md:text-5xl lg:text-[3.2rem]">
+            <h1 className="mt-4 text-3xl font-bold leading-[1.1] tracking-tight text-[#2D2D2D] sm:text-4xl md:text-5xl lg:text-[3.2rem]">
               Invest Smarter,<br />Grow Faster
             </h1>
 

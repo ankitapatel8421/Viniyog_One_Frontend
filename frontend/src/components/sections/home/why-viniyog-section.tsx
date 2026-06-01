@@ -40,7 +40,7 @@ export function WhyViniyogSection() {
 
         {/* Header — full-width, very large heading */}
         <header className="text-center">
-          <h2 className="text-3xl font-extrabold leading-[1.05] tracking-tight text-[#111827] sm:text-4xl md:text-5xl lg:text-[4rem] xl:text-[4.5rem]">
+          <h2 className="text-3xl font-bold leading-[1.05] tracking-tight text-[#2D2D2D] sm:text-4xl md:text-5xl lg:text-[4rem] xl:text-[4.5rem]">
             {whyViniyogContent.heading}
           </h2>
           <p className="mt-4 text-base text-[#6B7280] sm:text-lg">
