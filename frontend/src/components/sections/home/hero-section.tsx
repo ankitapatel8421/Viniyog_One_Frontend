@@ -59,10 +59,7 @@ export function HeroSection() {
 
             <Link
               href={heroContent.secondaryCta.href}
-              className="group inline-flex h-11 items-center gap-2 rounded-xl border-2 border-[#D12E6D] px-6 text-sm font-semibold text-[#D12E6D] transition-all hover:text-white"
-              style={{ "--hover-bg": BRAND_PINK } as React.CSSProperties}
-              onMouseEnter={e => (e.currentTarget.style.backgroundColor = BRAND_PINK)}
-              onMouseLeave={e => (e.currentTarget.style.backgroundColor = "transparent")}
+              className="group inline-flex h-11 items-center gap-2 rounded-xl border-2 border-[#D12E6D] bg-transparent px-6 text-sm font-semibold text-[#D12E6D] transition-all hover:bg-[#D12E6D] hover:text-white"
             >
               <span className="flex size-5 items-center justify-center rounded-full border border-[#D12E6D] transition-colors group-hover:border-white">
                 <Play className="size-2.5 fill-[#D12E6D] text-[#D12E6D] transition-colors group-hover:fill-white group-hover:text-white" aria-hidden />
